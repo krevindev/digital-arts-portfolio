@@ -1,3 +1,7 @@
+import { useRef } from "react";
+import { motion, useInView } from "motion/react";
+import TypingEffect from "../../TypingEffect";
+
 // === Types ===
 interface HighlightItem {
   title: string;
@@ -6,46 +10,143 @@ interface HighlightItem {
 
 // === COMPONENT: ManifestoSection ===
 export default function ManifestoSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const isInView = useInView(sectionRef, {
+    once: true,
+    amount: 0.3,
+  });
+
   // -- Data --
   const detailHighlightsData: HighlightItem[] = [
-    { title: "100%", subtitle: "Digital & Vector" },
-    { title: "4K", subtitle: "High Resolution" },
-    { title: "24/7", subtitle: "Creative Process" },
+    { title: "METHOD", subtitle: "Digital Illustration" },
+    { title: "PROCESS", subtitle: "Layered Techniques" },
+    { title: "OUTPUT", subtitle: "Visual Experiments" },
   ];
 
+  // -- Animation Variants --
+  const glitchReveal = {
+    hidden: {
+      opacity: 0,
+      x: -12,
+      skewX: -8,
+      clipPath: "inset(0 100% 0 0)",
+    },
+    visible: {
+      opacity: [0, 1, 0.4, 1, 1],
+      x: [-12, 5, -3, 2, 0],
+      skewX: [-8, 4, -3, 1, 0],
+      clipPath: [
+        "inset(0 100% 0 0)",
+        "inset(0 35% 0 0)",
+        "inset(0 65% 0 0)",
+        "inset(0 10% 0 0)",
+        "inset(0 0% 0 0)",
+      ],
+      transition: {
+        duration: 0.65,
+        ease: "linear" as const,
+      },
+    },
+  };
+
+  const barReveal = {
+    hidden: {
+      scaleY: 0,
+      opacity: 0,
+    },
+    visible: {
+      scaleY: [0, 1.15, 0.8, 1],
+      opacity: [0, 1, 0.5, 1],
+      transition: {
+        duration: 0.6,
+        ease: "easeOut" as const,
+      },
+    },
+  };
+
   return (
-    <section className="w-full max-w-7xl mx-auto bg-noise py-16 md:py-20 px-6 md:px-10 flex flex-col lg:flex-row lg:items-center gap-10 lg:gap-16">
+    <motion.section
+      ref={sectionRef}
+      initial="hidden"
+      animate={isInView ? "visible" : "hidden"}
+      className="w-full max-w-7xl mx-auto bg-noise py-16 md:py-20 px-6 md:px-10 flex flex-col lg:flex-row lg:items-center gap-10 lg:gap-16"
+    >
       {/* Head Part */}
       <div className="relative pl-6 md:pl-10 lg:w-[45%]">
-        <div className="absolute bg-primary w-1.5 md:w-2 h-full left-0" />
+        {/* Glitch Accent Bar */}
+        <motion.div
+          variants={barReveal}
+          style={{ originY: 0 }}
+          className="absolute bg-primary w-1.5 md:w-2 h-full left-0"
+        />
 
+        {/* Eyebrow */}
         <p className="text-primary text-xs mb-2 uppercase tracking-[3px] font-mono">
-          // MANIFESTO
+          // ART DIRECTION
         </p>
 
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl uppercase text-white font-display font-black leading-[0.95]">
-          Design, Ideas & Creative Work
-        </h1>
+        {/* Heading */}
+        <motion.h1
+          variants={glitchReveal}
+          className="text-4xl sm:text-5xl lg:text-6xl uppercase text-white font-display font-black leading-[0.95]"
+        >
+          Research Facility 001
+        </motion.h1>
       </div>
 
       {/* Details Part */}
       <div className="w-full lg:w-[55%]">
-        <h5 className="text-white font-mono text-sm sm:text-base leading-relaxed">
-          A collection of creative work focused on visual design, digital
-          experiences, and experimentation across different mediums.
-        </h5>
+        {/* Main Description */}
+        <div className="text-white font-mono text-sm sm:text-base leading-relaxed">
+          {isInView && (
+            <TypingEffect text="Experimental vector and vexel artworks exploring void themes, distorted imagery, and unapologetic high contrast." />
+          )}
+        </div>
 
-        <p className="text-neutral-400 font-mono text-sm leading-relaxed mt-4">
-          Explore selected projects, personal experiments, and other works
-          developed through different creative processes.
-        </p>
-
+        {/* Supporting Description */}
+        <div className="text-neutral-400 font-mono text-sm leading-relaxed mt-4">
+          {isInView && (
+            <TypingEffect text="A playground of vivid reds, electric pinks, deep purples, and heavy blacks. Exploring portraits, surreal forms, and the contrast between darkness and the ethereal." />
+          )}
+        </div>
         {/* Details Highlight */}
         <div className="mt-8 grid grid-cols-3 gap-3 sm:gap-6">
           {detailHighlightsData.map((item, idx) => (
-            <div key={item.title} className="min-w-0">
+            <motion.div
+              key={item.title}
+              initial={{
+                opacity: 0,
+                x: idx % 2 === 0 ? -10 : 10,
+                filter: "blur(4px)",
+              }}
+              animate={
+                isInView
+                  ? {
+                      opacity: [0, 1, 0.4, 1],
+                      x: [idx % 2 === 0 ? -10 : 10, 3, -2, 0],
+                      filter: [
+                        "blur(4px)",
+                        "blur(0px)",
+                        "blur(2px)",
+                        "blur(0px)",
+                      ],
+                    }
+                  : {
+                      opacity: 0,
+                      x: idx % 2 === 0 ? -10 : 10,
+                      filter: "blur(4px)",
+                    }
+              }
+              transition={{
+                duration: 0.55,
+                delay: 0.45 + idx * 0.12,
+                ease: "linear",
+              }}
+              className="min-w-0"
+            >
               <h2
-                className={`font-black text-3xl sm:text-4xl md:text-5xl ${
+                className={`font-black text-xl sm:text-2xl md:text-3xl ${
                   idx === 1 ? "text-primary" : "text-white"
                 }`}
               >
@@ -55,10 +156,10 @@ export default function ManifestoSection() {
               <p className="uppercase text-neutral-500 text-[9px] sm:text-xs tracking-wider mt-1 leading-relaxed">
                 {item.subtitle}
               </p>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }
