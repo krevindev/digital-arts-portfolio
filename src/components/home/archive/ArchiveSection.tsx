@@ -10,10 +10,10 @@ export default function ArchiveSection() {
       {/* Section Header */}
       <div className="w-full max-w-7xl mb-10">
         <p className="text-sm font-mono tracking-[5px] text-gray-500 uppercase">
-          // Archive
+          // Archive Database
         </p>
         <h2 className="text-white text-4xl md:text-6xl font-display font-black uppercase mt-3">
-          Selected Works<span className="text-primary">.</span>
+          Artifact Index<span className="text-primary">.</span>
         </h2>
       </div>
 
