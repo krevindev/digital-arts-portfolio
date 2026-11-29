@@ -111,7 +111,7 @@ export default function HeroSection() {
                   duration: 0.2,
                 },
               }}
-              className="text-xs sm:text-2xl lg:text-7xl text-gray-50 font-black tracking-normal sm:tracking-[5px] font-mono"
+              className="text-xs sm:text-2xl lg:text-7xl text-gray-50 font-black tracking-normal mb-2 sm:tracking-[5px] font-mono"
             >
               {activeItem.eyebrow.toUpperCase()}
             </motion.p>

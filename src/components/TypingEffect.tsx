@@ -39,7 +39,7 @@ export default function TypingEffect({ text, className }: TypingEffectProps) {
               repeat: Infinity,
             },
           }}
-          className="text-lg"
+          className="-translate-x-5 text-lg"
         >
           |
         </motion.span>
