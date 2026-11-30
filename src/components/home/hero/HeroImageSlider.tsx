@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import type { SliderItemType } from "./Hero";
-import { useEffect, type Dispatch, type SetStateAction } from "react";
+import { useEffect, useState, type Dispatch, type SetStateAction } from "react";
 import { playAudio } from "../../../../utils/audio";
 
 // === Types ===
@@ -17,11 +17,14 @@ export default function HeroImageSlider({
   activeIndex,
   setActiveIndex,
 }: HeroImageSliderProps) {
+  const [nextCount, setNextCount] = useState<number>(0);
+
   // Handle: Next Image
   const handleNextImage = () => {
     setActiveIndex((prev) =>
       prev >= heroSliderData.length - 1 ? 0 : prev + 1,
     );
+    setNextCount(0);
   };
 
   // Handle: Previous Image
@@ -29,6 +32,7 @@ export default function HeroImageSlider({
     setActiveIndex((prev) =>
       prev <= 0 ? heroSliderData.length - 1 : prev - 1,
     );
+    setNextCount(0);
   };
 
   useEffect(() => {
@@ -43,12 +47,23 @@ export default function HeroImageSlider({
 
   // Automatically switch current image
   useEffect(() => {
-    const nextInterval = setInterval(() => {
+    /*const nextInterval = setInterval(() => {
       handleNextImage();
     }, 6000);
+    */
 
-    return () => clearInterval(nextInterval);
-  }, []);
+    const countInterval = setInterval(() => {
+      if (nextCount >= 6) {
+        handleNextImage();
+        setNextCount(0);
+      } else {
+        setNextCount((prev) => prev + 1);
+      }
+    }, 1000);
+
+    return () => clearInterval(countInterval);
+    //return () => clearInterval(nextInterval);
+  }, [nextCount]);
 
   const activeItem = heroSliderData[activeIndex];
 
