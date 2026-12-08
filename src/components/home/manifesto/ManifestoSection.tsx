@@ -98,16 +98,16 @@ export default function ManifestoSection() {
       {/* Details Part */}
       <div className="w-full lg:w-[55%]">
         {/* Main Description */}
-        <div className="text-white font-mono text-sm sm:text-base leading-relaxed">
+        <div className="hidden text-white font-mono text-sm sm:text-base leading-relaxed">
           {isInView && (
-            <TypingEffect text="Experimental vector and vexel artworks exploring void themes, distorted imagery, and unapologetic high contrast." />
+            <TypingEffect text="Experimental vector and vexel artworks exploring void themes and unapologetic high contrast, with vivid reds, electric pinks, deep purples, and heavy blacks. Focused on portraits and surreal forms, exploring the tension between darkness, the ethereal, and futuristic aesthetics." />
           )}
         </div>
 
         {/* Supporting Description */}
         <div className="text-neutral-400 font-mono text-sm leading-relaxed mt-4">
           {isInView && (
-            <TypingEffect text="A playground of vivid reds, electric pinks, deep purples, and heavy blacks. Exploring portraits, surreal forms, and the contrast between darkness and the ethereal." />
+            <TypingEffect text="Experimental vector and vexel artworks exploring void themes and unapologetic high contrast, with vivid reds, electric pinks, deep purples, and heavy blacks. Focused on portraits and surreal forms, exploring the tension between darkness, the ethereal, and futuristic aesthetics." />
           )}
         </div>
         {/* Details Highlight */}
