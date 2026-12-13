@@ -35,23 +35,23 @@ export default function ArchiveModalView() {
           {/* outer tech container */}
           <motion.div
             initial={{
-              height: 0,
-              width: "60vw",
+              opacity: 0,
+              scale: 0.98,
             }}
             animate={{
-              height: "95vh",
-              width: "fit",
+              opacity: 1,
+              scale: 1,
             }}
             exit={{
               opacity: [1, 0.5, 1, 0.5, 0],
-              height: 0,
+              scale: 0.98,
               transition: {
                 duration: 0.3,
               },
             }}
 
             onClick={(e) => e.stopPropagation()} // prevents closing when clicking inside the frame
-            className="relative flex items-center justify-center border border-white/10 bg-neutral-950/40 p-1 shadow-[0_0_50px_-12px_rgba(255,255,255,0.1)] backdrop-blur-xl w-[99vw] h-[80vh] md:w-[75vw] lg:w-[95vw] animate-slide-up"
+            className="relative flex items-center justify-center border border-white/10 bg-neutral-950/40 p-1 shadow-[0_0_50px_-12px_rgba(255,255,255,0.1)] backdrop-blur-xl w-[calc(100vw-2rem)] h-[calc(100dvh-2rem)] sm:w-[calc(100vw-3rem)] sm:h-[calc(100dvh-3rem)] md:w-[75vw] md:h-[90dvh] lg:w-[95vw]"
           >
             {/* subtle tech corners */}
             <div className="absolute top-0 left-0 w-3 h-3 border-t border-l border-white/40" />
@@ -73,7 +73,7 @@ export default function ArchiveModalView() {
             </button>
 
             {/* image container with ambient glow */}
-            <div className="relative w-full h-full flex items-center justify-center p-8 overflow-hidden group">
+            <div className="relative w-full h-full flex items-center justify-center p-3 sm:p-6 md:p-8 overflow-hidden group">
               {/* internal image glowing backing */}
               <div className="absolute inset-0 bg-radial from-white/5 to-transparent pointer-events-none mix-blend-screen" />
 

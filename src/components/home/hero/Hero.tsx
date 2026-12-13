@@ -40,7 +40,7 @@ export default function HeroSection() {
       />
 
       {/* Text Part */}
-      <div className="bg-background w-full lg:w-full min-h-screen lg:min-h-0 relative flex flex-col overflow-hidden">
+      <div className="bg-background w-full lg:w-[50vw] lg:min-w-0 min-h-[55svh] lg:min-h-screen relative flex flex-col overflow-hidden">
         {/* Background Image */}
         <AnimatePresence mode="sync" initial={false}>
           <motion.img
@@ -98,7 +98,7 @@ export default function HeroSection() {
             ease: [0.22, 1, 0.36, 1],
             delay: isSplashOut ? 0.2 : 0,
           }}
-          className="h-full flex flex-col justify-center items-start justify-self-center w-full px-6 sm:px-10 md:px-14 lg:px-20 py-20 lg:py-0 relative z-10"
+          className="h-full flex flex-col justify-center items-start justify-self-center w-full px-5 sm:px-10 md:px-14 lg:px-12 xl:px-20 py-12 sm:py-16 lg:py-0 relative z-10"
         >
           {/* Eyebrow */}
           <AnimatePresence mode="wait" initial={false}>
@@ -111,7 +111,7 @@ export default function HeroSection() {
                   duration: 0.2,
                 },
               }}
-              className="text-xs sm:text-2xl lg:text-7xl text-gray-50 font-black tracking-normal mb-2 sm:tracking-[5px] font-mono"
+              className="text-lg sm:text-2xl lg:text-4xl xl:text-6xl text-gray-50 font-black tracking-normal mb-2 sm:tracking-[5px] font-mono break-words"
             >
               {activeItem.eyebrow.toUpperCase()}
             </motion.p>

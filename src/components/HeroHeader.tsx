@@ -1,7 +1,7 @@
 // === COMPONENT: HeroHeader ===
 export default function HeroHeader() {
   return (
-    <div className="relative z-50 w-full flex justify-between items-center px-20 py-4  border-b border-white/10 backdrop-blur-xl">
+    <div className="relative z-50 w-full flex justify-between items-center px-4 sm:px-6 md:px-10 lg:px-20 py-3 sm:py-4 border-b border-white/10 backdrop-blur-xl">
       {/* Header Logo Btn */}
       <button
         className="relative group flex items-center gap-3 cursor-pointer"
@@ -28,14 +28,14 @@ export default function HeroHeader() {
           />
         </div>
 
-        <span className="text-[9px] tracking-[0.3em] text-white/30 uppercase">
+        <span className="hidden text-[9px] tracking-[0.3em] text-white/30 uppercase">
           Portfolio
         </span>
       </button>
 
       {/* Header Contact Btn */}
       <button
-        className="relative group flex items-center gap-4 px-5 py-2 border border-white/10 bg-white/[0.02] hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 cursor-pointer"
+        className="relative group flex items-center gap-2 sm:gap-4 px-3 sm:px-5 py-2 border border-white/10 bg-white/[0.02] hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 cursor-pointer"
         type="button"
       >
         <span className="relative flex size-2">

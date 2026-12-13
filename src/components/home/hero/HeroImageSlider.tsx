@@ -70,7 +70,7 @@ export default function HeroImageSlider({
   if (!activeItem) return null;
 
   return (
-    <div className="relative w-full lg:w-[50vw] lg:min-w-[50vw] h-[45vh] min-h-[320px] sm:h-[55vh] lg:h-screen lg:min-h-0 shrink-0 group overflow-hidden bg-zinc-950">
+    <div className="relative w-full lg:w-[50vw] lg:min-w-0 h-[65svh] min-h-[360px] lg:h-screen lg:min-h-0 shrink-0 group overflow-hidden bg-zinc-950">
       {/* Active Image */}
       <AnimatePresence mode="sync" initial={false}>
         <motion.img

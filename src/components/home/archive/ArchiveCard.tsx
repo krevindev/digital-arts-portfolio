@@ -61,21 +61,6 @@ export default function ArchiveCard({ item, index }: Props) {
           // {item.eyebrow}
         </span>
       </div>
-
-      {/* Project Information */}
-      <div className="px-5 py-5 flex flex-col gap-3">
-        {/*
-        <h3 className="text-sm font-display font-normal text-neutral-500 uppercase tracking-[3px] group-hover:text-primary transition-colors">
-          {item.title}
-        </h3>
-        */}
-
-        {/*
-        <p className="text-xs text-[#8C8CA9] font-mono font-light leading-relaxed line-clamp-3">
-          {item.description}
-        </p>
-        */}
-      </div>
     </motion.article>
   );
 }

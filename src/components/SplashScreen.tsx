@@ -177,7 +177,7 @@ export default function SplashScreen() {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8, duration: 0.5 }}
-            className="absolute bottom-10 flex flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[0.3em] text-neutral-500"
+            className="absolute bottom-8 sm:bottom-10 flex flex-col items-center gap-2 px-4 text-center font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.15em] sm:tracking-[0.3em] text-neutral-500"
           >
             <div className="flex items-center gap-2">
               <motion.span

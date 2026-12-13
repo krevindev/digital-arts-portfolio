@@ -70,10 +70,10 @@ export default function ManifestoSection() {
       ref={sectionRef}
       initial="hidden"
       animate={isInView ? "visible" : "hidden"}
-      className="w-full max-w-7xl mx-auto bg-noise py-16 md:py-20 px-6 md:px-10 flex flex-col lg:flex-row lg:items-center gap-10 lg:gap-16"
+      className="w-full max-w-7xl mx-auto bg-noise py-12 sm:py-16 md:py-20 px-4 sm:px-6 md:px-10 flex flex-col lg:flex-row lg:items-center gap-8 sm:gap-10 lg:gap-16"
     >
       {/* Head Part */}
-      <div className="relative pl-6 md:pl-10 lg:w-[45%]">
+      <div className="relative pl-5 sm:pl-6 md:pl-10 lg:w-[45%]">
         {/* Glitch Accent Bar */}
         <motion.div
           variants={barReveal}
@@ -89,7 +89,7 @@ export default function ManifestoSection() {
         {/* Heading */}
         <motion.h1
           variants={glitchReveal}
-          className="text-4xl sm:text-5xl lg:text-6xl uppercase text-white font-display font-black leading-[0.95]"
+          className="text-[clamp(2.25rem,12vw,4rem)] sm:text-5xl lg:text-6xl uppercase text-white font-display font-black leading-[0.95]"
         >
           Research Facility 001
         </motion.h1>
@@ -111,7 +111,7 @@ export default function ManifestoSection() {
           )}
         </div>
         {/* Details Highlight */}
-        <div className="mt-8 grid grid-cols-3 gap-3 sm:gap-6">
+        <div className="mt-8 grid grid-cols-1 min-[420px]:grid-cols-3 gap-5 min-[420px]:gap-3 sm:gap-6">
           {detailHighlightsData.map((item, idx) => (
             <motion.div
               key={item.title}
