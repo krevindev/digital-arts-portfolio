@@ -9,10 +9,7 @@ export function playAudio(path: string): AudioController {
 
   audio.volume = 1;
 
-  audio.play().catch((err) => {
-    console.warn("Audio playback failed:", err);
-    alert("Error playing audio");
-  });
+  void audio.play().catch(() => undefined);
 
   return {
     audio,
